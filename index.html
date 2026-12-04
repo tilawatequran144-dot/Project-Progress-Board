@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171b35">
+  <title>Project Progress Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="authView" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">✓</div>
+      <p class="eyebrow">YOUR WORKSPACE</p>
+      <h1>Project Progress<br><span>Board</span></h1>
+      <p class="muted">Sign in to organize your projects and move tasks forward.</p>
+      <form id="authForm">
+        <label>Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required autocomplete="email">
+        <label>Password</label>
+        <input id="password" type="password" placeholder="At least 6 characters" minlength="6" required autocomplete="current-password">
+        <button class="primary full" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch"><span id="authHint">New here?</span> <button id="authToggle" class="text-button" type="button">Create an account</button></p>
+      <p id="authMessage" class="message"></p>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark small">✓</span><span>Project<br>Progress Board</span></a>
+      <nav>
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-view="projects"><span>▣</span> My Projects</button>
+        <button class="nav-link" id="createProjectNav"><span>＋</span> Create Project</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="firebase-symbol">◆</div>
+        <div>Powered by<br><strong>Firebase <span>♥</span></strong></div>
+      </div>
+      <button class="logout" id="logoutBtn">↪ &nbsp; Log out</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">✓ Project Progress Board</div>
+        <div class="user-chip"><div class="avatar" id="avatarLetter">U</div><span id="userEmail">User</span><button id="profileMenu" title="Account">⌄</button></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-art">🚀</div>
+        <div>
+          <p class="eyebrow light">YOUR PERSONAL WORKSPACE</p>
+          <h1 id="welcomeTitle">Welcome back!</h1>
+          <p>Plan your work, track progress, and get things done.</p>
+        </div>
+        <div class="secure-pill">🛡️ <span><b>Private & secure</b><small>Your projects belong to you</small></span></div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card blue"><div class="stat-icon">▣</div><div><p>Total Projects</p><strong id="projectCount">0</strong></div></article>
+        <article class="stat-card purple"><div class="stat-icon">✓</div><div><p>Total Tasks</p><strong id="taskCount">0</strong></div></article>
+        <article class="stat-card green"><div class="stat-icon">★</div><div><p>Completed Tasks</p><strong id="completedCount">0</strong></div></article>
+      </section>
+
+      <section class="section-heading">
+        <div><p class="eyebrow">WORKSPACE</p><h2 id="sectionTitle">My Projects</h2></div>
+        <button class="primary" id="createProjectBtn">＋ Create New Project</button>
+      </section>
+
+      <section id="projectGrid" class="project-grid"></section>
+      <section id="boardSection" class="board-section hidden">
+        <div class="board-heading">
+          <div><p class="eyebrow">TASK MANAGEMENT</p><h2 id="boardTitle">Project tasks</h2></div>
+          <button class="outline" id="backToProjects">← All projects</button>
+        </div>
+        <div class="kanban" id="kanban"></div>
+      </section>
+      <footer>Made to keep your work moving <span>✦</span></footer>
+    </main>
+  </div>
+
+  <dialog id="projectDialog" class="modal">
+    <form id="projectForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">PROJECT DETAILS</p><h2 id="projectDialogTitle">Create a project</h2></div><button class="close" type="button" data-close="projectDialog">×</button></div>
+      <label for="projectName">Project name</label><input id="projectName" maxlength="70" placeholder="e.g. Website redesign" required>
+      <label for="projectDescription">Description <span class="optional">Optional</span></label><textarea id="projectDescription" rows="3" maxlength="250" placeholder="What is this project about?"></textarea>
+      <input id="editingProjectId" type="hidden">
+      <div class="modal-actions"><button class="outline" type="button" data-close="projectDialog">Cancel</button><button class="primary" type="submit">Save project</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="taskDialog" class="modal">
+    <form id="taskForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">TASK DETAILS</p><h2 id="taskDialogTitle">Add a task</h2></div><button class="close" type="button" data-close="taskDialog">×</button></div>
+      <label for="taskTitle">Task title</label><input id="taskTitle" maxlength="90" placeholder="What needs to be done?" required>
+      <label for="taskDescription">Description <span class="optional">Optional</span></label><textarea id="taskDescription" rows="2" maxlength="250" placeholder="Add a little detail"></textarea>
+      <label for="taskDue">Due date <span class="optional">Optional</span></label><input id="taskDue" type="date">
+      <label for="taskStage">Stage</label><select id="taskStage"><option value="todo">To Do</option><option value="progress">In Progress</option><option value="done">Completed</option></select>
+      <input id="editingTaskId" type="hidden">
+      <div class="modal-actions"><button class="outline" type="button" data-close="taskDialog">Cancel</button><button class="primary" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
