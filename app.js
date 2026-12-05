@@ -68,8 +68,14 @@ $("authForm").addEventListener("submit",async e=>{
     $("authSubmit").disabled=true;
     if(isSignup) await createUserWithEmailAndPassword(auth,email,password);
     else await signInWithEmailAndPassword(auth,email,password);
-  }catch(err){$("authMessage").textContent=authError(err.code)}
-  finally{$("authSubmit").disabled=false}
+  }catch(err){
+  console.error("Firebase Authentication Error:", err);
+  $("authMessage").textContent =
+    `${err.code || "unknown"}: ${err.message || "Unknown error"}`;
+}
+finally{
+  $("authSubmit").disabled=false;
+}
 });
 function authError(code){
   const map={"auth/email-already-in-use":"This email is already registered.","auth/invalid-email":"Enter a valid email address.","auth/weak-password":"Password must be at least 6 characters.","auth/invalid-credential":"Incorrect email or password.","auth/too-many-requests":"Too many attempts. Try again later."};
