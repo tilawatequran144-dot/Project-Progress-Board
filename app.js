@@ -10,7 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey:AIzaSyAvOErQQD5FqBL0E_-r2ayIcXjja3KE24I
+  apiKey: "AIzaSyAvOErQQD5FqBL0E_-r2ayIcXjja3KE24I",
   authDomain: "project-progress-board.firebaseapp.com",
   projectId: "project-progress-board",
   storageBucket: "project-progress-board.firebasestorage.app",
